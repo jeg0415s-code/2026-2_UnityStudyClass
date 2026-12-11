@@ -1,0 +1,17 @@
+{
+    "name": "Zombie.AI",
+    "rootNamespace": "",
+    "references": [
+        "GUID:1390d2235347949c9b71cf15d9cc0a60",
+        "GUID:71bcf14f31cf04cea90985c158b6805e"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

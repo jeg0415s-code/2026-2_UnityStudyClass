@@ -1,0 +1,16 @@
+{
+    "name": "Zombie.Core",
+    "rootNamespace": "Zombie.Core",
+    "references": [
+        "GUID:a7b8e94b0db864794b65a104ed38b2a7"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
