@@ -10,9 +10,9 @@ namespace Zombie.Character
         /// <summary> 데미지를 받는 메서드 </summary>
         void TakeDamage(float amount);
         /// <summary> 캐릭터가 주는 데미지 값을 변동 해주는 메서드 </summary>
-        void ChangeDamage();
+        void ChangeDamage(float amount);
         /// <summary> 캐릭터의 방어력 값을 변동 해주는 메서드 </summary>
-        void ChangeDefense();
+        void ChangeDefense(float amount);
         /// <summary> 캐릭터의 죽음을 관리하는 메서드 </summary>
         void Die();
     }
