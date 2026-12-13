@@ -153,6 +153,34 @@
                     "isPartOfComposite": false
                 }
             ]
+        },
+        {
+            "name": "UI",
+            "id": "0c2b3a3a-2d65-46bb-876d-6a3b1f9c3184",
+            "actions": [
+                {
+                    "name": "Menu",
+                    "type": "Button",
+                    "id": "41787ec4-2dac-43c5-b8cd-bc6c7fa74024",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "47e2688d-d2c1-4121-9ddd-7ddd46cebeed",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Menu",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
         }
     ],
     "controlSchemes": []

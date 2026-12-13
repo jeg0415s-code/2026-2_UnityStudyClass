@@ -6,10 +6,13 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/_Example Project/Scenes/Lobby.unity
-    guid: 4d40e42dd55fa47bdb8e4cbcf024209b
+    path: Assets/_Project/01. Scenes/Title.unity
+    guid: 53e66bd4d7ab55f428504e6554505b22
   - enabled: 1
-    path: Assets/_Example Project/Scenes/Main.unity
-    guid: 273f5a645a159490fbb1833bfb2dfa17
+    path: Assets/_Project/01. Scenes/Game.unity
+    guid: d7ac2f1b4e0e44ab0a2634c5d1045c36
+  - enabled: 1
+    path: Assets/_Project/01. Scenes/Shop.unity
+    guid: 70728d1163dd01841962eade6d032ce4
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

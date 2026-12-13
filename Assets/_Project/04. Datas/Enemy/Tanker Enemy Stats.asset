@@ -12,13 +12,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ed26f1255ca6aa469b026f621ad2424, type: 3}
   m_Name: Tanker Enemy Stats
   m_EditorClassIdentifier: Zombie.Data::Data_EnemyStats
-  hp: 60
-  damage: 10
+  hp: 80
+  damage: 20
   defense: 5
-  moveSpeed: 2
-  detectRange: 10
-  sightAngle: 190
+  moveSpeed: 2.5
+  detectRange: 50
+  sightAngle: 360
+  aggroDuration: 5
   attackRange: 1.5
-  attackCooldown: 2
-  attackWidth: 1.5
-  attackWindup: 0.8
+  attackCooldown: 0.8
+  attackWidth: 3
+  attackWindup: 0.5
+  meshMaterial: {fileID: 2100000, guid: 0306ea8ad272cb34a9aff8c09e6b3689, type: 2}
+  characterScale: {x: 1.2, y: 1.2, z: 1.2}
+  dropItems:
+  - {fileID: 7065238224600185950, guid: 2fc00acd1498e4a42b8c8d4162283eb6, type: 3}
+  - {fileID: 4830276957247736499, guid: 2cafdd620644a914e94c7c7b0c837e58, type: 3}
+  - {fileID: 5515766733586505142, guid: 919c27ea7580a37498e5268f76f50309, type: 3}
+  - {fileID: 305246513203947643, guid: 3639e42a6ff5c854ba06c34482acc25a, type: 3}
+  - {fileID: 305246513203947643, guid: f435beb5e8b542f43b3869503865ec58, type: 3}
+  dropChance: 0.5

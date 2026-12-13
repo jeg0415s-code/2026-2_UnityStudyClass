@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Player Stats
   m_EditorClassIdentifier: Zombie.Data::Data_PlayerStats
   hp: 100
-  stamina: 80
+  stamina: 40
   usePerStamina: 5
   chargePerStamina: 8
   damage: 10

@@ -28,4 +28,16 @@ public class Data_EnemyStats : ScriptableObject
     public float attackWidth = 1.5f;
     [Tooltip("경고 표시 후 공격까지 걸리는 시간")]
     public float attackWindup = 0.8f;
+
+    [Header("타입별 세팅")]
+    [Tooltip("캐릭터에 들어갈 머티리얼")]
+    public Material meshMaterial;
+    [Tooltip("캐릭터 사이즈")]
+    public Vector3 characterScale;
+    
+    [Header("드롭 아이템")]
+    [Tooltip("떨굴 수 있는 아이템 프리팹들 (이 중 하나가 랜덤으로 나옴)")]
+    public GameObject[] dropItems;
+    [Tooltip("아이템을 떨굴 확률 (0~1)")]
+    [Range(0f, 1f)] public float dropChance = 0.5f;
 }

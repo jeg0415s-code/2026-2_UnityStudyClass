@@ -15,10 +15,20 @@ MonoBehaviour:
   hp: 20
   damage: 8
   defense: 2
-  moveSpeed: 5
-  detectRange: 10
-  sightAngle: 190
+  moveSpeed: 7
+  detectRange: 50
+  sightAngle: 360
+  aggroDuration: 5
   attackRange: 1.5
-  attackCooldown: 1
+  attackCooldown: 0.7
   attackWidth: 1.5
-  attackWindup: 0.8
+  attackWindup: 0.35
+  meshMaterial: {fileID: 2100000, guid: ca4d054201d5403419e296625d2e74f0, type: 2}
+  characterScale: {x: 0.8, y: 0.8, z: 0.8}
+  dropItems:
+  - {fileID: 7065238224600185950, guid: 2fc00acd1498e4a42b8c8d4162283eb6, type: 3}
+  - {fileID: 4830276957247736499, guid: 2cafdd620644a914e94c7c7b0c837e58, type: 3}
+  - {fileID: 5515766733586505142, guid: 919c27ea7580a37498e5268f76f50309, type: 3}
+  - {fileID: 305246513203947643, guid: 3639e42a6ff5c854ba06c34482acc25a, type: 3}
+  - {fileID: 305246513203947643, guid: f435beb5e8b542f43b3869503865ec58, type: 3}
+  dropChance: 0.5

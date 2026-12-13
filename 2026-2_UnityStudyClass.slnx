@@ -1,9 +1,9 @@
 ﻿<Solution>
+  <Project Path="Zombie.UI.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
   <Project Path="Assembly-CSharp-firstpass.csproj" />
-  <Project Path="Assembly-CSharp-Editor-firstpass.csproj" />
-  <Project Path="Zombie.Data.csproj" />
   <Project Path="Zombie.Character.csproj" />
   <Project Path="Zombie.Core.csproj" />
-  <Project Path="Zombie.UI.csproj" />
+  <Project Path="Assembly-CSharp-Editor-firstpass.csproj" />
+  <Project Path="Zombie.Data.csproj" />
 </Solution>

@@ -18,7 +18,11 @@ namespace Zombie.UI
         [SerializeField] private TextMeshProUGUI bulletText;
         [SerializeField] private Slider hpBar;
         [SerializeField] private Slider staminaBar;
+        [SerializeField] private TextMeshProUGUI hpText;
         [SerializeField] private TextMeshProUGUI scoreText;
+        [SerializeField] private TextMeshProUGUI waveText;
+        [SerializeField] private TextMeshProUGUI playerStatsText;
+        [SerializeField] private TextMeshProUGUI coinText;
 
         [Header("스태미나 바")]
         [Tooltip("값이 멈춘 뒤 사라지기 시작할 때까지 기다리는 시간")]
@@ -33,8 +37,8 @@ namespace Zombie.UI
         // 매개변수
         private CanvasGroup group;
 
-        private PlayerController playerController;
         private GameManager gameManager;
+        private PlayerController playerController;
 
         private CanvasGroup staminaGroup;
         private float lastStamina = -1f;
@@ -53,8 +57,8 @@ namespace Zombie.UI
 
         void Start()
         {
-            gameManager = FindFirstObjectByType<GameManager>();
-            if (gameManager == null) { Debug.LogError("씬에서 GameManager를 찾지 못했습니다."); }
+            gameManager = GameManager.Instance;
+            if (gameManager == null) { Debug.LogError("GameManager가 없습니다. 씬에 Managers가 있는지 확인하세요."); }
             
             playerController = FindFirstObjectByType<PlayerController>();
             if (playerController == null) { Debug.LogError("씬에서 PlayerController를 찾지 못했습니다."); }
@@ -98,12 +102,16 @@ namespace Zombie.UI
         /// </summary>
         void HandlePlayerUI()
         {
-            if (playerController == null) return;
+            if (playerController == null || gameManager == null) return;
 
+            if (hpText != null) { hpText.text = $"{playerController.CurHp} / {playerController.MaxHp}"; }
             if (bulletText != null) { bulletText.text = $"{playerController.BulletCount} / {playerController.RemainBulletCount}"; }
             if (hpBar != null) { hpBar.value = playerController.HpRatio; } 
             if (staminaBar != null) { staminaBar.value = playerController.StaminaRatio; }
-            if (scoreText != null) { scoreText.text = $"Score : {gameManager.score}"; }
+            if (scoreText != null) { scoreText.text = $"Score : {gameManager.Score}"; }
+            if (waveText != null) { waveText.text = $"Wave : {gameManager.Wave}"; }
+            if (playerStatsText != null) { playerStatsText.text = $"Damage: {playerController.Damage}\n Defense: {playerController.Defense}"; }
+            if (coinText != null) { coinText.text = $"Coin: {gameManager.Coin}"; }
         }
 
         /// <summary>

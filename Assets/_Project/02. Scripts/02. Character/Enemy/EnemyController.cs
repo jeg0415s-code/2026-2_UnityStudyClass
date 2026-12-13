@@ -1,6 +1,10 @@
-using UnityEngine;
+using System;
 using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.AI;
+
+using Random = UnityEngine.Random;
 
 using Zombie.Core;
 
@@ -22,6 +26,7 @@ namespace Zombie.Character
     /// ICharacter 인터페이스를 반드시 참조한다.
     /// </summary>
     [RequireComponent(typeof(NavMeshAgent))]
+    [RequireComponent(typeof(AudioSource))]
     public class EnemyController : MonoBehaviour, ICharacter
     {
         #region 변수
@@ -29,6 +34,8 @@ namespace Zombie.Character
         [Tooltip("적 데이터 SO")]
         [SerializeField] private Data_EnemyStats data = null;
         [SerializeField] private Animator anim = null;
+        [Tooltip("데이터에 따라 머티리얼이 바뀔 메시 랜더러")]
+        [SerializeField] private Renderer bodyRenderer = null;
 
         [Header("애니메이션")]
         [Tooltip("작을수록 빠르게 전환")]
@@ -40,12 +47,19 @@ namespace Zombie.Character
         [Tooltip("차오르는 발판 (Quad)")]
         [SerializeField] private Transform attackIndicatorFill;
 
+        [Header("오디오")]
+        [SerializeField] private AudioClip hitSFX = null;
+        [SerializeField] private AudioClip dieSFX = null;
+
         // 매개변수
+        public event Action OnDeath; // 사망시 발동할 이벤트
+        
         private State state = State.Idle;
 
         private NavMeshAgent agent;
         private PlayerController player;
         private GameManager gameManager;
+        private AudioSource audio;
 
         private float hp, damage, defense;
         private float speed, moveSpeed;
@@ -62,6 +76,8 @@ namespace Zombie.Character
         public bool IsDetected => isDetected;
         public bool IsAttacking => isAttacking;
         public float AttackProgress => attackProgress;
+
+        public void SetUp(Data_EnemyStats data) => this.data = data;
         #endregion
 
         #region 유니티 메서드
@@ -71,17 +87,26 @@ namespace Zombie.Character
             if (agent == null) { Debug.LogError($"{gameObject.name}에 NavMeshAgent 컴포넌트가 없습니다."); }
         }
 
-        void OnEnable() {}
+        void OnEnable()
+        {
+            OnDeath += Die;
+        }
 
-        void OnDisable() {}
+        void OnDisable()
+        {
+            OnDeath -= Die;
+        }
 
         void Start()
         {
-            gameManager = FindFirstObjectByType<GameManager>();
-            if (gameManager == null) { Debug.LogError("씬에서 GameManager를 찾지 못했습니다."); }
+            gameManager = GameManager.Instance;
+            if (gameManager == null) { Debug.LogError("GameManager가 없습니다. 씬에 Managers가 있는지 확인하세요."); }
 
             if (anim == null) { anim = GetComponent<Animator>(); }
             if (anim == null) { Debug.LogError($"{gameObject.name}에 Animator 컴포넌트가 없습니다."); }
+
+            audio = GetComponent<AudioSource>();
+            if (audio == null) { Debug.LogError($"{gameObject.name}에 AudioSource 컴포넌트가 없습니다."); }
             
             if (data != null)
             {
@@ -96,12 +121,16 @@ namespace Zombie.Character
             agent.speed = moveSpeed;
             agent.stoppingDistance = data.attackRange * 0.9f;
 
+            bodyRenderer.material = data.meshMaterial;
+            if (data.characterScale != Vector3.zero) { transform.localScale = data.characterScale; }
+            else { transform.localScale = new Vector3(1f, 1f, 1f); }
+
             HideIndicator();
         }
 
         void Update()
         {
-            if (state == State.Dead || player == null) return;
+            if (state == State.Dead || player == null || gameManager.IsPause) return;
 
             attackTimer -= Time.deltaTime;
             if (isAttacking) return;
@@ -129,6 +158,7 @@ namespace Zombie.Character
             if (hp <= 0f) return;
 
             hp -= amount;
+            if (audio != null) { audio.PlayOneShot(hitSFX); }
 
             if (hp <= 0f) { Die(); return; }
 
@@ -143,15 +173,27 @@ namespace Zombie.Character
 
         public void Die()
         {
+            if (state == State.Dead) return;
+
+            foreach (Collider col in GetComponentsInChildren<Collider>())
+            col.enabled = false;
+    
             state = State.Dead;
             StopAllCoroutines(); // 경고 중에 죽으면 공격 취소
             HideIndicator();
+
             isAttacking = false;
             attackProgress = 0f;
             agent.isStopped = true;
-            anim.SetTrigger("Die");
 
-            gameManager.score++;
+            anim.SetTrigger("Die");
+            if (audio != null) { audio.PlayOneShot(dieSFX); }
+
+            gameManager.AddScore(1);
+
+            DropItem();
+
+            OnDeath?.Invoke();
         }
         #endregion
 
@@ -187,12 +229,18 @@ namespace Zombie.Character
             else                                                      state = State.Chase;
         }
 
+        /// <summary>
+        /// 대기 상태
+        /// </summary>
         void HandleIdle()
         {
             agent.isStopped = true;
             anim.SetBool("HasTarget", false);
         }
 
+        /// <summary>
+        /// 추격 상태
+        /// </summary>
         void HandleChase()
         {
             agent.isStopped = false;
@@ -209,6 +257,9 @@ namespace Zombie.Character
             return Vector3.Angle(transform.forward, toPlayer) <= data.sightAngle * 0.5f;
         }
 
+        /// <summary>
+        /// 공격 구현
+        /// </summary>
         void HandleAttack()
         {
             agent.isStopped = true;
@@ -281,10 +332,28 @@ namespace Zombie.Character
                 && local.z >= 0f && local.z <= data.attackRange;
         }
 
+        /// <summary>
+        /// 공격 범위 숨기기
+        /// </summary>
         void HideIndicator()
         {
             if (attackIndicator != null)     attackIndicator.gameObject.SetActive(false);
             if (attackIndicatorFill != null) attackIndicatorFill.gameObject.SetActive(false);
+        }
+        #endregion
+
+        #region 드랍 아이템
+        /// <summary>
+        /// 확률에 따라 아이템 하나를 랜덤으로 떨굼
+        /// </summary>
+        void DropItem()
+        {
+            if (data.dropItems == null || data.dropItems.Length == 0) return;
+            if (Random.value > data.dropChance) return;
+
+            GameObject prefab = data.dropItems[Random.Range(0, data.dropItems.Length)];
+            Vector3 pos = transform.position + Vector3.up * 0.6f; // 바닥에 묻히지 않게 살짝 위
+            Instantiate(prefab, pos, Quaternion.identity);
         }
         #endregion
 

@@ -190,11 +190,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6895204975080033534}
-  - component: {fileID: 325428096340461784}
   - component: {fileID: 1346938338236140302}
   - component: {fileID: -3620338612436877893}
   m_Layer: 0
-  m_Name: Ammo
+  m_Name: Bullet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -209,7 +208,7 @@ Transform:
   m_GameObject: {fileID: 8359028082055680938}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1, z: 1.5}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -217,33 +216,6 @@ Transform:
   - {fileID: 4383568184562457450}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!54 &325428096340461784
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8359028082055680938}
-  serializedVersion: 5
-  m_Mass: 0.1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 0
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
 --- !u!114 &1346938338236140302
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -256,13 +228,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c496442d579e99841b8e4e19a005cd7b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Zombie.Character::Zombie.Character.BulletController
-  speed: 1000
+  speed: 300
   lifeTime: 3
-  hitRadius: 0.05
-  hitLayers:
-    serializedVersion: 2
-    m_Bits: 65
-  hitEffect: {fileID: 0}
 --- !u!96 &-3620338612436877893
 TrailRenderer:
   serializedVersion: 4
@@ -316,7 +283,7 @@ TrailRenderer:
   m_PreviewTimeScale: 1
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 0.1
+    widthMultiplier: 0.02
     widthCurve:
       serializedVersion: 2
       m_Curve:
